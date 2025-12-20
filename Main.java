@@ -11,6 +11,7 @@ public class Main {
 
     private static int[][][] profitData = new int[MONTHS][DAYS][COMMS];
 
+
     private static int getCommodityIndex(String commodity) {
         for (int i = 0; i < commodities.length; i++) {
             if (commodities[i].equals(commodity)) {
