@@ -9,6 +9,7 @@ public class Main {
     static String[] months = {"January","February","March","April","May","June",
                               "July","August","September","October","November","December"};
 
+    private static int[][][] profitData = new int[MONTHS][DAYS][COMMS];
 
     private static boolean isValidMonth(int month) {
         return month >= 0 && month < MONTHS;
