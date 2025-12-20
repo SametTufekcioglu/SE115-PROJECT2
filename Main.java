@@ -8,7 +8,15 @@ public class Main {
     static String[] commodities = {"Gold", "Oil", "Silver", "Wheat", "Copper"};
     static String[] months = {"January","February","March","April","May","June",
                               "July","August","September","October","November","December"};
-    
+
+
+    private static boolean isValidMonth(int month) {
+        return month >= 0 && month < MONTHS;
+    }
+
+    private static boolean isValidDay(int day) {
+        return day >= 1 && day <= DAYS;
+    }
 
     public static void loadData() {
     }
