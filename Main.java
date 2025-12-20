@@ -30,6 +30,41 @@ public class Main {
     }
 
     public static void loadData() {
+        for (int month = 0; month < MONTHS; month++) {
+            String filename = "Data_Files/" + months[month] + ".txt";
+            try {
+                FileReader fr = new FileReader(filename);
+                char[] buffer = new char[20000];
+                int length = fr.read(buffer);
+                fr.close();
+
+                String content = new String(buffer, 0, length);
+                String[] lines = content.split("\\r?\\n");
+
+                for (int i = 0; i < lines.length; i++) {
+                    String line = lines[i].trim();
+                    if (line.length() > 0 && !line.startsWith("Day")) {
+                        String[] parts = line.split(",");
+                        if (parts.length == 3) {
+                            try {
+                                int day = Integer.parseInt(parts[0].trim());
+                                String commodity = parts[1].trim();
+                                int profit = Integer.parseInt(parts[2].trim());
+
+                                int commodityIndex = getCommodityIndex(commodity);
+                                if (commodityIndex != -1 && day >= 1 && day <= DAYS) {
+                                    profitData[month][day - 1][commodityIndex] = profit;
+                                }
+                            } catch (NumberFormatException e) {
+                                // Skipping invalid lines
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                // Skip file if it cannot be read
+            }
+        }
     }
 
 
