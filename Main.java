@@ -69,7 +69,25 @@ public class Main {
 
 
     public static String mostProfitableCommodityInMonth(int month) {
-        return "DUMMY"; 
+        if (!isValidMonth(month)) {
+            return "INVALID_MONTH";
+        }
+
+        int[] totals = new int[COMMS];
+        for (int day = 0; day < DAYS; day++) {
+            for (int c = 0; c < COMMS; c++) {
+                totals[c] += profitData[month][day][c];
+            }
+        }
+
+        int maxIndex = 0;
+        for (int i = 1; i < COMMS; i++) {
+            if (totals[i] > totals[maxIndex]) {
+                maxIndex = i;
+            }
+        }
+
+        return commodities[maxIndex] + " " + totals[maxIndex];
     }
 
     public static int totalProfitOnDay(int month, int day) {
