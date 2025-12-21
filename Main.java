@@ -117,8 +117,26 @@ public class Main {
         return total;
     }
 
-    public static int bestDayOfMonth(int month) { 
-        return 1234; 
+    public static int bestDayOfMonth(int month) {
+        if (!isValidMonth(month)) {
+            return -1;
+        }
+
+        int bestDay = 1;
+        int maxProfit = 0;
+
+        for (int day = 0; day < DAYS; day++) {
+            int dailyTotal = 0;
+            for (int c = 0; c < COMMS; c++) {
+                dailyTotal += profitData[month][day][c];
+            }
+            if (day == 0 || dailyTotal > maxProfit) {
+                maxProfit = dailyTotal;
+                bestDay = day + 1;
+            }
+        }
+
+        return bestDay;
     }
     
     public static String bestMonthForCommodity(String comm) { 
