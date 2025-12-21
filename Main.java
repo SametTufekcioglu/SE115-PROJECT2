@@ -205,10 +205,36 @@ public class Main {
         return count;
     }
 
-    public static int biggestDailySwing(int month) { 
-        return 1234; 
+    public static int biggestDailySwing(int month) {
+        if (!isValidMonth(month)) {
+            return -99999;
+        }
+
+        int maxSwing = 0;
+
+        for (int day = 0; day < DAYS - 1; day++) {
+            int today = 0;
+            int tomorrow = 0;
+
+            for (int c = 0; c < COMMS; c++) {
+                today += profitData[month][day][c];
+                tomorrow += profitData[month][day + 1][c];
+            }
+
+            int swing = today - tomorrow;
+            if (swing < 0) {
+                swing = -swing;
+            }
+
+            if (swing > maxSwing) {
+                maxSwing = swing;
+            }
+        }
+
+        return maxSwing;
     }
-    
+
+
     public static String compareTwoCommodities(String c1, String c2) { 
         return "DUMMY is better by 1234"; 
     }
