@@ -234,13 +234,12 @@ public class Main {
         return maxSwing;
     }
 
-
     public static String compareTwoCommodities(String c1, String c2) {
         int index1 = getCommodityIndex(c1);
         int index2 = getCommodityIndex(c2);
 
         if (index1 == -1 || index2 == -1) {
-            return "NVALID_COMMODITY";
+            return "INVALID_COMMODITY";
         }
 
         int total1 = 0;
