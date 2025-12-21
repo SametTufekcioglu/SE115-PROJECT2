@@ -162,8 +162,29 @@ public class Main {
         return months[bestMonth];
     }
 
-    public static int consecutiveLossDays(String comm) { 
-        return 1234; 
+    public static int consecutiveLossDays(String comm) {
+        int commodityIndex = getCommodityIndex(comm);
+        if (commodityIndex == -1) {
+            return -1;
+        }
+
+        int maxStreak = 0;
+        int currentStreak = 0;
+
+        for (int month = 0; month < MONTHS; month++) {
+            for (int day = 0; day < DAYS; day++) {
+                if (profitData[month][day][commodityIndex] < 0) {
+                    currentStreak++;
+                    if (currentStreak > maxStreak) {
+                        maxStreak = currentStreak;
+                    }
+                } else {
+                    currentStreak = 0;
+                }
+            }
+        }
+
+        return maxStreak;
     }
     
     public static int daysAboveThreshold(String comm, int threshold) { 
