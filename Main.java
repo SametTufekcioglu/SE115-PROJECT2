@@ -91,7 +91,15 @@ public class Main {
     }
 
     public static int totalProfitOnDay(int month, int day) {
-        return 1234;
+        if (!isValidMonth(month) || !isValidDay(day)) {
+            return -99999;
+        }
+
+        int total = 0;
+        for (int c = 0; c < COMMS; c++) {
+            total += profitData[month][day - 1][c];
+        }
+        return total;
     }
 
     public static int commodityProfitInRange(String commodity, int from, int to) {
