@@ -103,7 +103,18 @@ public class Main {
     }
 
     public static int commodityProfitInRange(String commodity, int from, int to) {
-        return 1234;
+        int commodityIndex = getCommodityIndex(commodity);
+        if (commodityIndex == -1 || !isValidDay(from) || !isValidDay(to) || from > to) {
+            return -99999;
+        }
+
+        int total = 0;
+        for (int month = 0; month < MONTHS; month++) {
+            for (int day = from - 1; day < to; day++) {
+                total += profitData[month][day][commodityIndex];
+            }
+        }
+        return total;
     }
 
     public static int bestDayOfMonth(int month) { 
