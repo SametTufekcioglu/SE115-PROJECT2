@@ -235,12 +235,59 @@ public class Main {
     }
 
 
-    public static String compareTwoCommodities(String c1, String c2) { 
-        return "DUMMY is better by 1234"; 
+    public static String compareTwoCommodities(String c1, String c2) {
+        int index1 = getCommodityIndex(c1);
+        int index2 = getCommodityIndex(c2);
+
+        if (index1 == -1 || index2 == -1) {
+            return "NVALID_COMMODITY";
+        }
+
+        int total1 = 0;
+        int total2 = 0;
+
+        for (int month = 0; month < MONTHS; month++) {
+            for (int day = 0; day < DAYS; day++) {
+                total1 += profitData[month][day][index1];
+                total2 += profitData[month][day][index2];
+            }
+        }
+
+        if (total1 > total2) {
+            return c1 + " is better by " + (total1 - total2);
+        } else if (total2 > total1) {
+            return c2 + " is better by " + (total2 - total1);
+        } else {
+            return "Equal";
+        }
     }
-    
-    public static String bestWeekOfMonth(int month) { 
-        return "DUMMY"; 
+
+    public static String bestWeekOfMonth(int month) {
+        if (!isValidMonth(month)) {
+            return "INVALID_MONTH";
+        }
+
+        int[] weekTotals = new int[4];
+
+        for (int week = 0; week < 4; week++) {
+            int startDay = week * 7;
+            int endDay = startDay + 7;
+
+            for (int day = startDay; day < endDay; day++) {
+                for (int c = 0; c < COMMS; c++) {
+                    weekTotals[week] += profitData[month][day][c];
+                }
+            }
+        }
+
+        int bestWeek = 0;
+        for (int i = 1; i < 4; i++) {
+            if (weekTotals[i] > weekTotals[bestWeek]) {
+                bestWeek = i;
+            }
+        }
+
+        return "Week " + (bestWeek + 1);
     }
 
     public static void main(String[] args) {
