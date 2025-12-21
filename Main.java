@@ -138,9 +138,28 @@ public class Main {
 
         return bestDay;
     }
-    
-    public static String bestMonthForCommodity(String comm) { 
-        return "DUMMY"; 
+
+    public static String bestMonthForCommodity(String comm) {
+        int commodityIndex = getCommodityIndex(comm);
+        if (commodityIndex == -1) {
+            return "INVALID_COMMODITY";
+        }
+
+        int bestMonth = 0;
+        int maxProfit = 0;
+
+        for (int month = 0; month < MONTHS; month++) {
+            int monthTotal = 0;
+            for (int day = 0; day < DAYS; day++) {
+                monthTotal += profitData[month][day][commodityIndex];
+            }
+            if (month == 0 || monthTotal > maxProfit) {
+                maxProfit = monthTotal;
+                bestMonth = month;
+            }
+        }
+
+        return months[bestMonth];
     }
 
     public static int consecutiveLossDays(String comm) { 
