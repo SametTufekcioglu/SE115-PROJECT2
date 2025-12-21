@@ -186,9 +186,23 @@ public class Main {
 
         return maxStreak;
     }
-    
-    public static int daysAboveThreshold(String comm, int threshold) { 
-        return 1234; 
+
+    public static int daysAboveThreshold(String comm, int threshold) {
+        int commodityIndex = getCommodityIndex(comm);
+        if (commodityIndex == -1) {
+            return -1;
+        }
+
+        int count = 0;
+        for (int month = 0; month < MONTHS; month++) {
+            for (int day = 0; day < DAYS; day++) {
+                if (profitData[month][day][commodityIndex] > threshold) {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 
     public static int biggestDailySwing(int month) { 
